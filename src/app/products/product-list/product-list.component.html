@@ -1,0 +1,107 @@
+<nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand">
+            {{ user }}
+        </a>
+        <button type="button" class="btn btn-outline-danger btn-sm ms-auto" (click)="logout()">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+    </div>
+</nav>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col">
+            <div class="header-section w-100 my-3">
+                <div class="dflex align-items-center mb-4">
+                    <h2 class="m-0">Product List</h2>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <form (ngSubmit)="addProduct()" [formGroup]="productform">
+                            <div class="input-group">
+                                <span class="input-group-text">Product Name</span>
+                                <input type="text" class="form-control" formControlName="productName" required
+                                    [class.is-invalid]="f.productName.touched && f.productName.invalid">
+                                <span class="input-group-text">Product Code</span>
+                                <input type="text" class="form-control" formControlName="productCode"
+                                    placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19" autocomplete="off"
+                                    pattern="^([A-Z0-9]{4}-){3}[A-Z0-9]{4}$" (input)="formatProductCode($event)"
+                                    required [class.is-invalid]="f.productCode.touched && f.productCode.invalid">
+                                <button class="btn btn-primary" type="submit" [disabled]="productform.invalid"><i
+                                        class="bi bi-plus-lg"></i>Add Product</button>
+                            </div>
+
+                            <!-- validation messages -->
+                            <div class="mt-1">
+                                <div class="text-danger small"
+                                    *ngIf="f.productName.touched && f.productName.errors?.['required']">
+                                    กรุณากรอกชื่อสินค้า
+                                </div>
+                                <div class="text-danger small" *ngIf="f.productCode.touched && f.productCode.errors">
+                                    <span *ngIf="f.productCode.errors['required']">กรุณากรอกรหัสสินค้า</span>
+                                    <span *ngIf="f.productCode.errors['pattern']">
+                                        รูปแบบต้องเป็น XXXX-XXXX-XXXX-XXXX และใช้ A-Z หรือ 0-9 เท่านั้น (รวม 16 หลัก)
+                                    </span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col align-self-start my3">
+                        <!-- <button class="btn btn-primary" (click)="addProduct()"><i class="bi bi-plus-lg"></i>Add
+                            Product</button> -->
+                    </div>
+                    <div class="col-auto w-25 my-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search Products"
+                                aria-label="Search Products" aria-describedby="basic-addon1" [(ngModel)]="searchText"
+                                (keyup)="onSearch()">
+                            <button class="btn btn-outline-secondary" type="button" (click)="onSearch()"><i
+                                    class="bi bi-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="table-responsive-xl">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Product Name</th>
+                    <th scope="col">Product Code</th>
+                    <th scope="col">Product Barcode</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let product of filteredProducts; let itemIndex = index">
+                    <th scope="row">{{ product.productID }}</th>
+                    <td>{{ product.productName }}</td>
+                    <td>{{ product.productCode }}</td>
+                    <td>
+                        <div [appBarcode39]="product.productCode"
+                            [barcodeOptions]="{ width: 2, height: 48, displayValue: true }">
+                        </div>
+                    </td>
+                    <td>
+                        <div class="custom-dropdown">
+                            <i class="bi bi-three-dots-vertical cursor-pointer"
+                                (click)="toggleDropdown(itemIndex,$event)"></i>
+                            <ul class="dropdown-list"
+                                [class.show]="activeDropdown?.itemIndex === itemIndex && activeDropdown?.itemIndex === itemIndex">
+                                <!-- <li class="dropdown-item" (click)="editProduct(product.productID)"><i
+                                        class="bi bi-pencil me-2"></i>Edit</li> -->
+                                <li class="dropdown-item" (click)="deleteProduct(product.productID, product.productName)"><i
+                                        class="bi bi-trash me-2"></i>Delete</li>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

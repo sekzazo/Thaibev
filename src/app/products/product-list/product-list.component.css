@@ -1,0 +1,58 @@
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.th.cursor-pointer {
+  user-select: none;
+}
+.th.cursor-pointer:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.bi {
+  transition: transform 0.3s ease-in-out;
+}
+
+.custom-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.custom-dropdown .dropdown-list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: none;
+  min-width: 140px;
+  padding: 0.25rem 0;
+  margin: 0;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 0.25rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  list-style: none;
+}
+
+.custom-dropdown .dropdown-list.show {
+  display: block;
+}
+
+.custom-dropdown .dropdown-item {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.custom-dropdown .dropdown-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.custom-dropdown .dropdown-item i {
+  margin-right: 0.5rem;
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--bs-primary) !important;
+}
